@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://b2pf20ty4l02i"]
+
+[ext_resource type="PackedScene" uid="uid://dnfmusf3jlc31" path="res://Prefabs/Player.tscn" id="1_tumq0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jqmmp"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shmu5"]
+albedo_color = Color(0.45296115, 0.9687455, 0.99999994, 1)
+metallic = 0.9
+metallic_specular = 0.32
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ioeof"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_5cxaw"]
+sky_top_color = Color(0.712148, 0.44125092, 0.88070446, 1)
+sky_horizon_color = Color(0.70811963, 0.5587498, 0.9874094, 1)
+sky_curve = 0.24367575
+ground_bottom_color = Color(0.29545665, 0.0077694342, 0.31057402, 1)
+ground_horizon_color = Color(0.9728702, 0.32081193, 1, 1)
+
+[sub_resource type="Sky" id="Sky_ioeof"]
+sky_material = SubResource("ProceduralSkyMaterial_5cxaw")
+
+[sub_resource type="Environment" id="Environment_jqmmp"]
+background_mode = 2
+sky = SubResource("Sky_ioeof")
+
+[node name="Level" type="Node3D" unique_id=293109543]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1205951973]
+transform = Transform3D(100, 0, 0, 0, 0.3, 0, 0, 0, 100, 0, 0, 0)
+use_collision = true
+collision_mask = 2
+material = SubResource("StandardMaterial3D_jqmmp")
+
+[node name="Player" parent="." unique_id=794050875 instance=ExtResource("1_tumq0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.4748902, 1)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1673961804]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
+light_color = Color(1, 0.26783115, 0.9737355, 1)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=310546398]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66572416, 4)
+material = SubResource("StandardMaterial3D_shmu5")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="CSGBox3D2" unique_id=488129969]
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CSGBox3D2/StaticBody3D" unique_id=146222281]
+shape = SubResource("BoxShape3D_ioeof")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=65077222]
+environment = SubResource("Environment_jqmmp")
