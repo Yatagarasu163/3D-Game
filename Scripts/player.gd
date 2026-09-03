@@ -11,6 +11,7 @@ extends CharacterBody3D;
 @export var mouse_sensitivity_vertical:float = 0.25;
 @export var walk_fov:float = 60;
 @export var run_fov:float = 75;
+@export var zoom_fov:float = 40;
 @export var min_height_clamp_degrees:float = -15;
 @export var max_height_clamp_degrees:float = 15;
 
@@ -22,7 +23,9 @@ var anim_dir: Vector2
 
 # Check if player is moving
 var is_moving:bool = false;
-var is_jumping: bool = false;
+var is_jumping:bool = false;
+var is_zooming:bool = false;
+var is_sliding:bool = false;
 
 # Get player visuals
 @onready var visuals:Node3D = $Visuals;
@@ -60,6 +63,11 @@ func _input(event):
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("pause"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE;
+	if Input.is_action_pressed("zoom"):
+		is_zooming = true;
+		camera.fov = lerp(camera.fov, zoom_fov, anim_smooth);
+	else:
+		is_zooming = false;
 
 
 func _physics_process(delta: float) -> void:
@@ -105,13 +113,25 @@ func _physics_process(delta: float) -> void:
 			var forward_vector = visuals.position - Vector3.FORWARD;
 			var target_angle = forward_vector.signed_angle_to(look_dir.position, Vector3.UP);
 			visuals.rotation.y = lerp_angle(visuals.rotation.y, target_angle, anim_smooth);
+
 			
-			anim_dir = lerp(anim_dir, Vector2(0, 2), anim_smooth);
-			anim_tree.set(
-				"parameters/Movement/blend_position", anim_dir
-			);
+			if Input.is_action_pressed("crouch"):
+				#is_sliding = true;
+				anim_tree.set("parameters/conditions/sliding", true);
+				playback.travel("Slide");
+				pass;
+			else:
+				anim_tree.set("parameters/conditions/sliding", false);
+				if playback.get_current_node() == "Slide":
+					playback.travel("Movement");
+				anim_dir = lerp(anim_dir, Vector2(0, 2), anim_smooth);
+				anim_tree.set(
+					"parameters/Movement/blend_position", anim_dir
+				);
+				
 			
-			camera.fov = lerp(camera.fov, run_fov, anim_smooth);
+			if !is_zooming:
+				camera.fov = lerp(camera.fov, run_fov, anim_smooth);
 			
 			velocity.x = direction.x * run_speed;
 			velocity.z = direction.z * run_speed;
@@ -122,7 +142,8 @@ func _physics_process(delta: float) -> void:
 			);
 			visuals.rotation.y = lerp_angle(visuals.rotation.y, 0, anim_smooth);
 			
-			camera.fov = lerp(camera.fov, walk_fov, anim_smooth);
+			if !is_zooming:
+				camera.fov = lerp(camera.fov, walk_fov, anim_smooth);
 			
 			velocity.x = direction.x * speed;
 			velocity.z = direction.z * speed;
@@ -137,8 +158,18 @@ func _physics_process(delta: float) -> void:
 		anim_dir = lerp(anim_dir, Vector2.ZERO, anim_smooth);
 		anim_tree.set("parameters/Movement/blend_position", anim_dir);
 		
+		if !is_zooming:
+			camera.fov = lerp(camera.fov, walk_fov, anim_smooth);
+		
 		velocity.x = move_toward(velocity.x, 0, speed);
 		velocity.z = move_toward(velocity.z, 0, speed);
 	
 	move_and_slide();
 	
+
+
+func _on_animation_player_animation_finished(anim_name: StringName) -> void:
+	print(anim_name);
+	if anim_name == "Slide":
+		anim_tree.set("parameters/conditions/sliding", false);
+		playback.travel("Movement");
