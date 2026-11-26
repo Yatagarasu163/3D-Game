@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://jixknvgdocpd"
-path="res://.godot/imported/Left Strafe Walking.fbx-83b580811df164034eea36b7059d7455.scn"
+uid="uid://c8tc3gtmi7ssx"
+path="res://.godot/imported/Crouched Walking.fbx-5247c75fad7ea0e0b5b48f576ecc741c.scn"
 
 [deps]
 
-source_file="res://3D Models/Left Strafe Walking.fbx"
-dest_files=["res://.godot/imported/Left Strafe Walking.fbx-83b580811df164034eea36b7059d7455.scn"]
+source_file="res://3D Models/Player/Crouched Walking.fbx"
+dest_files=["res://.godot/imported/Crouched Walking.fbx-5247c75fad7ea0e0b5b48f576ecc741c.scn"]
 
 [params]
 
@@ -43,9 +43,9 @@ _subresources={
 "animations": {
 "mixamo_com": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://Animations/Player/Left_Strafe.res",
+"save_to_file/fallback_path": "res://Animations/Player/Crouch_Walk_Forward.res",
 "save_to_file/keep_custom_tracks": "",
-"save_to_file/path": "uid://c067mlpt358ie",
+"save_to_file/path": "uid://c7rvoht0ogkdu",
 "settings/loop_mode": 0,
 "slice_1/end_frame": 0,
 "slice_1/loop_mode": 0,

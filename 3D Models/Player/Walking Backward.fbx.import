@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://ckhsni44njslb"
-path="res://.godot/imported/Walking (1).fbx-3e05d569079ba49291d2011845c06945.scn"
+uid="uid://ctmpcaijjogw5"
+path="res://.godot/imported/Walking Backward.fbx-a59eb6276369da2c72a962b63c527867.scn"
 
 [deps]
 
-source_file="res://3D Models/Walking (1).fbx"
-dest_files=["res://.godot/imported/Walking (1).fbx-3e05d569079ba49291d2011845c06945.scn"]
+source_file="res://3D Models/Player/Walking Backward.fbx"
+dest_files=["res://.godot/imported/Walking Backward.fbx-a59eb6276369da2c72a962b63c527867.scn"]
 
 [params]
 
@@ -43,9 +43,9 @@ _subresources={
 "animations": {
 "mixamo_com": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://Animations/Player/Walking.res",
+"save_to_file/fallback_path": "res://Animations/Player/Walking_Back.res",
 "save_to_file/keep_custom_tracks": "",
-"save_to_file/path": "uid://dhj265w7ff2c5",
+"save_to_file/path": "uid://1026le7aap53",
 "settings/loop_mode": 0,
 "slice_1/end_frame": 0,
 "slice_1/loop_mode": 0,

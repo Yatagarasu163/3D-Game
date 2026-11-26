@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://ci8xc71d85d4k"
-path="res://.godot/imported/Jog Forward Diagonal.fbx-9ebfdba3de68cccf3b6003a54c640194.scn"
+uid="uid://dhwslioqs0rng"
+path="res://.godot/imported/Crouching Idle.fbx-3b06cdddbd95448056af5af05ed556da.scn"
 
 [deps]
 
-source_file="res://3D Models/Jog Forward Diagonal.fbx"
-dest_files=["res://.godot/imported/Jog Forward Diagonal.fbx-9ebfdba3de68cccf3b6003a54c640194.scn"]
+source_file="res://3D Models/Player/Crouching Idle.fbx"
+dest_files=["res://.godot/imported/Crouching Idle.fbx-3b06cdddbd95448056af5af05ed556da.scn"]
 
 [params]
 
@@ -43,9 +43,9 @@ _subresources={
 "animations": {
 "mixamo_com": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://Animations/Player/Jog_Forward.res",
+"save_to_file/fallback_path": "res://Animations/Player/Crouch_Idle.res",
 "save_to_file/keep_custom_tracks": "",
-"save_to_file/path": "uid://1oktqn8kw28q",
+"save_to_file/path": "uid://b60es2yigkrcv",
 "settings/loop_mode": 0,
 "slice_1/end_frame": 0,
 "slice_1/loop_mode": 0,

@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://cbg7xvese3wa8"
-path="res://.godot/imported/Right Strafe Walking.fbx-c912be28adb8a3134849cc191b98dd65.scn"
+uid="uid://3vbtystekmfa"
+path="res://.godot/imported/Running.fbx-7d7eb2adae6a0ea875a934f093c16d57.scn"
 
 [deps]
 
-source_file="res://3D Models/Right Strafe Walking.fbx"
-dest_files=["res://.godot/imported/Right Strafe Walking.fbx-c912be28adb8a3134849cc191b98dd65.scn"]
+source_file="res://3D Models/Player/Running.fbx"
+dest_files=["res://.godot/imported/Running.fbx-7d7eb2adae6a0ea875a934f093c16d57.scn"]
 
 [params]
 
@@ -43,9 +43,9 @@ _subresources={
 "animations": {
 "mixamo_com": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://Animations/Player/Right_Strafe.res",
+"save_to_file/fallback_path": "res://Animations/Player/Run.res",
 "save_to_file/keep_custom_tracks": "",
-"save_to_file/path": "uid://dvjri3u0ke4b1",
+"save_to_file/path": "uid://f3t0jkq14cqn",
 "settings/loop_mode": 0,
 "slice_1/end_frame": 0,
 "slice_1/loop_mode": 0,

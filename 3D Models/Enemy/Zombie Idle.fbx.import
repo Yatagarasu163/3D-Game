@@ -3,24 +3,24 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://crwlmi8dtkhr5"
-path="res://.godot/imported/Walking.fbx-42cd0f922b131272538a58ae8a0c8485.scn"
+uid="uid://bahfvbv0sn1y0"
+path="res://.godot/imported/Zombie Idle.fbx-1344b7f52be659cc71fc128fc2cff653.scn"
 
 [deps]
 
-source_file="res://3D Models/Walking.fbx"
-dest_files=["res://.godot/imported/Walking.fbx-42cd0f922b131272538a58ae8a0c8485.scn"]
+source_file="res://3D Models/Enemy/Zombie Idle.fbx"
+dest_files=["res://.godot/imported/Zombie Idle.fbx-1344b7f52be659cc71fc128fc2cff653.scn"]
 
 [params]
 
-nodes/root_type="Node3D"
-nodes/root_name="PlayerSkeleton"
+nodes/root_type=""
+nodes/root_name=""
 nodes/root_script=null
 mesh_library/use_node_names_as_mesh_names=false
 array_mesh/deduplicate_surfaces=true
 nodes/apply_root_scale=true
 nodes/root_scale=1.0
-nodes/import_as_skeleton_bones=true
+nodes/import_as_skeleton_bones=false
 nodes/use_name_suffixes=true
 nodes/use_node_type_suffixes=true
 meshes/ensure_tangents=true
@@ -43,9 +43,9 @@ _subresources={
 "animations": {
 "mixamo_com": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://Animations/Player/Walking.res",
+"save_to_file/fallback_path": "res://Animations/Enemy/Idle.tres",
 "save_to_file/keep_custom_tracks": "",
-"save_to_file/path": "uid://dhj265w7ff2c5",
+"save_to_file/path": "uid://cd1ld2yw57d2w",
 "settings/loop_mode": 0,
 "slice_1/end_frame": 0,
 "slice_1/loop_mode": 0,

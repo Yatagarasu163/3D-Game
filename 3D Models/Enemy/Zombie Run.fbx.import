@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://3vbtystekmfa"
-path="res://.godot/imported/Running.fbx-17712ba308dc83153ad0101e1bc17a26.scn"
+uid="uid://bfnqy8cnrjh38"
+path="res://.godot/imported/Zombie Run.fbx-55f42722271970eae4d60a9af6d37e4d.scn"
 
 [deps]
 
-source_file="res://3D Models/Running.fbx"
-dest_files=["res://.godot/imported/Running.fbx-17712ba308dc83153ad0101e1bc17a26.scn"]
+source_file="res://3D Models/Enemy/Zombie Run.fbx"
+dest_files=["res://.godot/imported/Zombie Run.fbx-55f42722271970eae4d60a9af6d37e4d.scn"]
 
 [params]
 
@@ -43,9 +43,9 @@ _subresources={
 "animations": {
 "mixamo_com": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://Animations/Player/Run.res",
+"save_to_file/fallback_path": "res://Animations/Enemy/Run.tres",
 "save_to_file/keep_custom_tracks": "",
-"save_to_file/path": "uid://f3t0jkq14cqn",
+"save_to_file/path": "uid://bxrobb3ycdqm2",
 "settings/loop_mode": 0,
 "slice_1/end_frame": 0,
 "slice_1/loop_mode": 0,

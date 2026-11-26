@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://ctmpcaijjogw5"
-path="res://.godot/imported/Walking Backward.fbx-fdb2f08ebc06e53a2dbf8ab977cfd23d.scn"
+uid="uid://ci8xc71d85d4k"
+path="res://.godot/imported/Jog Forward Diagonal.fbx-0c668cb041cb104cd8c2e8004a9c7d4a.scn"
 
 [deps]
 
-source_file="res://3D Models/Walking Backward.fbx"
-dest_files=["res://.godot/imported/Walking Backward.fbx-fdb2f08ebc06e53a2dbf8ab977cfd23d.scn"]
+source_file="res://3D Models/Player/Jog Forward Diagonal.fbx"
+dest_files=["res://.godot/imported/Jog Forward Diagonal.fbx-0c668cb041cb104cd8c2e8004a9c7d4a.scn"]
 
 [params]
 
@@ -43,9 +43,9 @@ _subresources={
 "animations": {
 "mixamo_com": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://Animations/Player/Walking_Back.res",
+"save_to_file/fallback_path": "res://Animations/Player/Jog_Forward.res",
 "save_to_file/keep_custom_tracks": "",
-"save_to_file/path": "uid://1026le7aap53",
+"save_to_file/path": "uid://1oktqn8kw28q",
 "settings/loop_mode": 0,
 "slice_1/end_frame": 0,
 "slice_1/loop_mode": 0,

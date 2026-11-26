@@ -1,6 +1,15 @@
 [gd_scene format=3 uid="uid://b2pf20ty4l02i"]
 
 [ext_resource type="PackedScene" uid="uid://dnfmusf3jlc31" path="res://Prefabs/Player.tscn" id="1_tumq0"]
+[ext_resource type="PackedScene" uid="uid://dskdbrhxj5h70" path="res://Prefabs/Enemy.tscn" id="2_k5f4k"]
+[ext_resource type="Script" uid="uid://cl238p2rog0pt" path="res://Scenes/flow_field.gd" id="3_6phgx"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_jqmmp"]
+sample_partition_type = 1
+cell_size = 0.1
+cell_height = 0.1
+agent_radius = 0.3
+agent_max_climb = 0.01
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jqmmp"]
 
@@ -27,11 +36,24 @@ sky = SubResource("Sky_ioeof")
 
 [node name="Level" type="Node3D" unique_id=293109543]
 
-[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1205951973]
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1498022796]
+navigation_mesh = SubResource("NavigationMesh_jqmmp")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="NavigationRegion3D" unique_id=1205951973]
 transform = Transform3D(100, 0, 0, 0, 0.3, 0, 0, 0, 100, 0, 0, 0)
 use_collision = true
 collision_mask = 2
 material = SubResource("StandardMaterial3D_jqmmp")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="NavigationRegion3D" unique_id=310546398]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66572416, 4)
+material = SubResource("StandardMaterial3D_shmu5")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/CSGBox3D2" unique_id=488129969]
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/CSGBox3D2/StaticBody3D" unique_id=146222281]
+shape = SubResource("BoxShape3D_ioeof")
 
 [node name="Player" parent="." unique_id=794050875 instance=ExtResource("1_tumq0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.4748902, 1)
@@ -40,15 +62,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.4748902, 1)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
 light_color = Color(1, 0.26783115, 0.9737355, 1)
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=310546398]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66572416, 4)
-material = SubResource("StandardMaterial3D_shmu5")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="CSGBox3D2" unique_id=488129969]
-collision_mask = 2
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="CSGBox3D2/StaticBody3D" unique_id=146222281]
-shape = SubResource("BoxShape3D_ioeof")
-
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=65077222]
 environment = SubResource("Environment_jqmmp")
+
+[node name="Enemy" parent="." unique_id=394682712 instance=ExtResource("2_k5f4k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.280095, 0.15010235, 7.4744706)
+detection_distance = 10.0
+vision_detection_coefficient = 2.5
+suspicious_threshold = 30.0
+alert_threshold = 90.0
+
+[node name="FlowField" type="Node" parent="." unique_id=198703262]
+script = ExtResource("3_6phgx")

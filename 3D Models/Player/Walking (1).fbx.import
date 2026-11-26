@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://chb8y56lw3qd1"
-path="res://.godot/imported/Running Slide.fbx-b4ce0689261e26122e3127112c8bc0d6.scn"
+uid="uid://ckhsni44njslb"
+path="res://.godot/imported/Walking (1).fbx-faa5cb1a59b13316216ae952f4194f12.scn"
 
 [deps]
 
-source_file="res://3D Models/Running Slide.fbx"
-dest_files=["res://.godot/imported/Running Slide.fbx-b4ce0689261e26122e3127112c8bc0d6.scn"]
+source_file="res://3D Models/Player/Walking (1).fbx"
+dest_files=["res://.godot/imported/Walking (1).fbx-faa5cb1a59b13316216ae952f4194f12.scn"]
 
 [params]
 
@@ -43,9 +43,9 @@ _subresources={
 "animations": {
 "mixamo_com": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://Animations/Player/Running_Slide.res",
+"save_to_file/fallback_path": "res://Animations/Player/Walking.res",
 "save_to_file/keep_custom_tracks": "",
-"save_to_file/path": "uid://ck7dmqdm416xs",
+"save_to_file/path": "uid://dhj265w7ff2c5",
 "settings/loop_mode": 0,
 "slice_1/end_frame": 0,
 "slice_1/loop_mode": 0,
