@@ -112,7 +112,7 @@ func manage_detection() -> void:
 	
 	if is_detecting_player:
 		if detection_meter >= suspicious_threshold and detection_meter < alert_threshold:
-			print("Enemy detected suspicious movement...");
+			# print("Enemy detected suspicious movement...");
 			if last_known_position != GameManager.player.position and !is_investigating_player_pos:
 				last_known_position = GameManager.player.position;
 				set_target(last_known_position);
@@ -129,7 +129,7 @@ func manage_detection() -> void:
 		elif detection_meter < 0:
 			detection_meter = 0;
 	
-	print("Is player detected: ", is_detecting_player);
+	# print("Is player detected: ", is_detecting_player);
 
 func manage_attack() -> void:
 	if is_hostile:
@@ -137,7 +137,7 @@ func manage_attack() -> void:
 		if attack_timer < 0 and !is_attacking:
 			is_attacking = true;
 			current_enemy_state = ENEMY_STATE.ATTACKING;
-			print("Attacking player!");
+			# print("Attacking player!");
 			GameManager.player.take_damage(base_damage);
 			attack_timer = ATTACK_TIME;
 
@@ -176,7 +176,7 @@ func _on_hit_box_area_body_entered(body: CharacterBody3D) -> void:
 		is_attacking = true;
 		is_hostile = true;
 		current_enemy_state = ENEMY_STATE.ATTACKING;
-		print("Attacking player!");
+		# print("Attacking player!");
 		player.take_damage(base_damage);
 
 func _on_hit_box_area_body_exited(body: CharacterBody3D) -> void:
