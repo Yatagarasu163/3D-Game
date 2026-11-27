@@ -1,8 +1,10 @@
-extends Node
+extends Node3D
 
 @export_group("FLOWFIELD PARAMETERS")
 @export var search_range: int = 200;
 @export var chunk_size: int = 50;
+@export var cost_raycast_height: float = 2.0;
+@export var wall_collision_mask: int = 1;
 
 # Store traversal cost of each cell
 var cost_field: Array = []
@@ -15,12 +17,12 @@ var end_pos: Vector2 = Vector2.ZERO;
 var q: Array = [];
 var visited: Array = [];
 
-func _ready() -> void:
-	BFS(GameManager.player.global_position);
+var initialized = false;
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	pass
+func _physics_process(delta: float) -> void:
+	if !initialized:
+		initialized = true;
+		BFS(GameManager.player.global_position);
 
 func initialize_chunks(target_pos: Vector3) -> void:
 	
@@ -30,7 +32,7 @@ func initialize_chunks(target_pos: Vector3) -> void:
 	if chunk_count % 2 == 0: 
 		chunk_count += 1
 	
-	var half_grid_size: float = (chunk_count / 2) * chunk_size;
+	var half_grid_size: float = (chunk_count * chunk_size) / 2.0;
 	
 	var x1 = target_pos.x - half_grid_size;
 	var x2 = target_pos.x + search_range;
@@ -66,14 +68,15 @@ func initialize_chunks(target_pos: Vector3) -> void:
 func BFS(target_pos: Vector3) -> void:
 	# Creates the initial integration field around the player
 	initialize_chunks(target_pos);
+	generate_cost_field();
 	
 	# -------------------------------------------------------------
 	# Convert target's position to a chunk in the integration field array
 	# -------------------------------------------------------------
 	# Gets the target's location relative to the integration field's start point
 	var target_relative_location: Vector2 = Vector2(target_pos.x, target_pos.z) - start_pos;
-	var target_row = floori(target_relative_location.x) / chunk_size;
-	var target_col = floori(target_relative_location.y) / chunk_size;
+	var target_row = floori(target_relative_location.x/chunk_size);
+	var target_col = floori(target_relative_location.y/chunk_size);
 	var target_cell = Vector2i(target_row, target_col);
 	integration_field[target_row][target_col] = 0;
 	q.append(target_cell);
@@ -104,3 +107,41 @@ func BFS(target_pos: Vector3) -> void:
 		print(row);
 	print("Start coordinates: ", start_pos.x, ", ", start_pos.y);
 	print("End coordinates: ", end_pos.x, ", ", end_pos.y);
+	
+	print("Cost Field: ");
+	for row in cost_field:
+		print(row);
+
+func generate_cost_field() -> void:
+	# Loop through each coordinate in the field
+	for x in range(0, cost_field.size()):
+		for y in range(0, cost_field[0].size()):
+			# Convert the array into the world's position
+			var x_pos = start_pos.x + (x * chunk_size) + (chunk_size / 2);
+			var y_pos = start_pos.y + (y * chunk_size) + (chunk_size / 2);
+			# Create a raycast object above the coordinate
+			var capsule = CapsuleShape3D.new();
+			capsule.radius = 2.5;
+			capsule.height = 2.0;
+			
+			var query = PhysicsShapeQueryParameters3D.new();
+			query.shape = capsule;
+			query.transform = Transform3D(
+				Basis.IDENTITY,
+				Vector3(x_pos, 1.0, y_pos)
+			);
+			query.collision_mask = wall_collision_mask;
+			query.collide_with_bodies = true;
+			query.collide_with_areas = true;
+			var space_state = get_world_3d().direct_space_state;
+			var result = space_state.intersect_shape(query);
+			
+			print("Objects detected: ", result.size());
+			
+			for hit in result:
+				print("Detected: ", hit["collider"].name);
+			
+			if not result.is_empty():
+				cost_field[x][y] = INT32_MAX;
+			else:
+				cost_field[x][y] = 1;

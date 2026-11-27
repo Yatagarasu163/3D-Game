@@ -86,7 +86,7 @@ func move_to_agent(delta:float, speed: float = SPEED):
 	if !is_attacking: 
 		move_and_slide();
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	manage_animations();
 	manage_detection();
 	manage_attack();
@@ -147,7 +147,7 @@ func calculate_dot_product() -> void:
 	
 	var dot = forward.dot(direction_to_player);
 	
-	var threshold = cos(deg_to_rad(detection_fov/2));
+	var threshold: float = cos(deg_to_rad(detection_fov/2));
 	
 	var squared_distance = global_position.distance_squared_to(GameManager.player.global_position);
 	if squared_distance < detection_distance * detection_distance:
