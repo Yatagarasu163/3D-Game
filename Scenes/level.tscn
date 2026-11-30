@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://dnfmusf3jlc31" path="res://Prefabs/Player.tscn" id="1_tumq0"]
 [ext_resource type="PackedScene" uid="uid://dskdbrhxj5h70" path="res://Prefabs/Enemy.tscn" id="2_k5f4k"]
-[ext_resource type="Script" uid="uid://cl238p2rog0pt" path="res://Scenes/flow_field.gd" id="3_6phgx"]
+[ext_resource type="Script" uid="uid://cl238p2rog0pt" path="res://Scripts/flow_field.gd" id="3_6phgx"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_jqmmp"]
 sample_partition_type = 1
@@ -51,16 +51,13 @@ light_color = Color(1, 0.26783115, 0.9737355, 1)
 environment = SubResource("Environment_jqmmp")
 
 [node name="Enemy" parent="." unique_id=394682712 instance=ExtResource("2_k5f4k")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.280095, 0.15010235, 7.4744706)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.3899555, 1.0612986, 7.4744706)
+SPEED = 2.0
 detection_distance = 10.0
 vision_detection_coefficient = 2.5
 suspicious_threshold = 30.0
 alert_threshold = 90.0
-
-[node name="FlowField" type="Node3D" parent="." unique_id=673693473]
-script = ExtResource("3_6phgx")
-search_range = 100
-chunk_size = 10
+search_range = 20
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1205951973]
 transform = Transform3D(100, 0, 0, 0, 0.3, 0, 0, 0, 100, 0, 0, 0)
@@ -78,3 +75,8 @@ collision_mask = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CSGBox3D2/StaticBody3D" unique_id=146222281 groups=["Wall"]]
 shape = SubResource("BoxShape3D_ioeof")
+
+[node name="FlowField" type="Node3D" parent="." unique_id=1441426139]
+script = ExtResource("3_6phgx")
+search_range = 500
+chunk_size = 20

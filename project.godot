@@ -18,6 +18,8 @@ config/icon="res://icon.svg"
 [autoload]
 
 GameManager="*uid://ctdi3x8i1eamj"
+FlowFieldManager="*uid://clfx5831h665j"
+FlowField="*uid://cl238p2rog0pt"
 
 [display]
 
@@ -30,6 +32,7 @@ window/stretch/aspect="expand"
 [global_group]
 
 Player="Player stuff"
+Wall=""
 
 [input]
 
