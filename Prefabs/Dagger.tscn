@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://c3avn83b8dhnb"]
+
+[ext_resource type="PackedScene" uid="uid://baav86nvxohs3" path="res://3D Models/Weapons/medieval_dagger.glb" id="1_ewpaa"]
+
+[node name="Dagger" type="Node3D" unique_id=1681418083]
+transform = Transform3D(1.3374802e-16, -3.059797e-09, -0.07, -0.07, -3.059797e-09, -1.4823077e-23, -3.059797e-09, 0.07, -3.059797e-09, 0, 0, 0)
+
+[node name="Dagger" parent="." unique_id=627635943 instance=ExtResource("1_ewpaa")]
+transform = Transform3D(0.010000001, 0, 0, 0, 0.010000001, 0, 0, 0, 0.010000001, 0, 0, -1.6290236)

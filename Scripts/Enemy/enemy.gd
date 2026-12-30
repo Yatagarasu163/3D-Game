@@ -12,6 +12,7 @@ extends CharacterBody3D
 @export_group("Combat Mechanics")
 @export var ATTACK_TIME: float = 1;
 @export var base_damage: int = 5;
+@export var health: float = 100;
 
 
 @export_group("Detection Mechanics")
@@ -22,7 +23,7 @@ extends CharacterBody3D
 @export var vision_detection_coefficient:float = 0.3; 
 @export var suspicious_threshold: float = 50.0;
 @export var alert_threshold: float = 80.0;
-@export var flow_field_update_distance: float = 5.0;
+@export var flow_field_update_distance: float = 2.0;
 
 @export_group("FLOW FIELD GENERATION")
 @export var chunk_size: int = 1.0;
@@ -41,6 +42,7 @@ var is_hostile: bool = false;
 var is_attacking: bool = false;
 var attack_timer: float = 0.0;
 var last_flow_field_target = Vector3.ZERO;
+var flow_field_timer: float  = 0.0;
 
 enum ENEMY_STATE {
 	IDLE,
@@ -66,28 +68,25 @@ func _process(_delta: float) -> void:
 	manage_attack();
 
 func _physics_process(delta: float) -> void:
-	var direction = FlowFieldManager.get_enemy_direction(global_position);
+	#var direction: Vector2 = GameManager.flow_field.get_direction(global_position)
 	
-	var movement_direction = Vector3(
-		direction.x,
-		0.0,
-		direction.y
-	);
-
+	#if direction.length_squared() > 0.0:
+		#var target_angle: float = atan2(-direction.x, -direction.y)
+		#rotation.y = lerp_angle(rotation.y, target_angle, SMOOTHING_FACTOR)
+	manage_navigation()
 	
-	if !is_attacking:
-		if movement_direction.length_squared() > 0.0:
-			current_enemy_state = ENEMY_STATE.RUN;
-		else:
-			current_enemy_state = ENEMY_STATE.IDLE;
+	#if !is_attacking:
+		#if direction.length_squared() > 0.0:
+		#if velocity.x > 0 or velocity.z > 0:
+			#current_enemy_state = ENEMY_STATE.RUN;
+		#else:
+			#current_enemy_state = ENEMY_STATE.IDLE;
 	
 	if not is_on_floor():
 		velocity.y += get_gravity().y * delta;
 	
-	velocity.x = movement_direction.x * SPEED;
-	velocity.z = movement_direction.z * SPEED;
-	
-	#print("Enemy direction: ", FlowFieldManager.get_enemy_direction(global_position));
+	#velocity.x = direction.x * SPEED 
+	#velocity.z = direction.y * SPEED 
 	
 	move_and_slide();
 
@@ -106,24 +105,24 @@ func manage_detection() -> void:
 		calculate_dot_product();
 		detection_polling_timer = UPDATE_TIME;
 	
+	# First, check if they are detecting the player
 	if is_detecting_player:
+		# If they detect the player but the detection is not above the alert threshold,
+		# then they start to look at the last place where the player was.
 		if detection_meter >= suspicious_threshold and detection_meter < alert_threshold:
-			#print("Enemy detected suspicious movement...");
-			if last_known_position != GameManager.player.position and !is_investigating_player_pos:
-				last_known_position = GameManager.player.position;
+			if last_known_position != GameManager.player.global_position and !is_investigating_player_pos:
+				last_known_position = GameManager.player.global_position;
 				is_investigating_player_pos = true;
-				if last_flow_field_target.distance_to(GameManager.player.global_position) >= flow_field_update_distance:
-					FlowField.search_range = search_range;
-					FlowField.chunk_size = chunk_size;
-					last_flow_field_target = last_known_position;
-					FlowField.create_fields(last_flow_field_target);
+				navigate_to_position(last_known_position)
+				#GameManager.flow_field.update_target(last_known_position);
 		elif detection_meter >= alert_threshold:
+			# If they are alerted, then they have to continuously chase the player. 
+			flow_field_timer -= get_process_delta_time();
+			if flow_field_timer <= 0:
+				navigate_to_position(GameManager.player.global_position)
+				#GameManager.flow_field.update_target(GameManager.player.global_position)
+				flow_field_timer = UPDATE_TIME;
 			#print("Enemy is alerted!");
-			if last_flow_field_target.distance_to(GameManager.player.global_position) >= flow_field_update_distance:
-				FlowField.search_range = search_range;
-				FlowField.chunk_size = chunk_size;
-				last_flow_field_target = GameManager.player.global_position;
-				FlowField.create_fields(last_flow_field_target);
 		if detection_meter < 100:
 			detection_meter += 10 * vision_detection_coefficient * get_process_delta_time();
 		elif detection_meter > 100:
@@ -142,6 +141,30 @@ func manage_attack() -> void:
 			current_enemy_state = ENEMY_STATE.ATTACKING;
 			GameManager.player.take_damage(base_damage);
 			attack_timer = ATTACK_TIME;
+
+func navigate_to_position(target_pos: Vector3) -> void:
+	agent.target_position = target_pos
+
+func manage_navigation() -> void:
+	if agent.is_navigation_finished(): 
+		velocity.x = 0.0
+		velocity.z = 0.0
+		return
+	
+	var next_position: Vector3 = agent.get_next_path_position()
+	var direction: Vector3 = (next_position - global_position).normalized() 
+	
+	velocity.x = direction.x * SPEED 
+	velocity.z = direction.z * SPEED 
+	
+	if direction.length_squared() > 0.0:
+		look_at(global_position + Vector3(direction.x, 0.0, direction.z), Vector3.UP)
+	if !is_attacking and direction.length_squared() > 0:
+		current_enemy_state = ENEMY_STATE.RUN
+	else:
+		current_enemy_state = ENEMY_STATE.IDLE
+	
+	
 
 func calculate_dot_product() -> void:
 	is_detecting_player = false;
@@ -188,3 +211,13 @@ func _on_hit_box_area_body_exited(body: CharacterBody3D) -> void:
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "Enemy/Attack":
 		is_attacking = false;
+
+
+func _on_head_hurtbox_area_entered(area: Area3D) -> void:
+	if area.is_in_group("Projectile"):
+		health -= 25;
+
+
+func _on_body_hurtbox_area_entered(area: Area3D) -> void:
+	if area.is_in_group("Projectile"):
+		health -= 10;

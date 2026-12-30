@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c7v271151yx52"]
+
+[ext_resource type="Script" uid="uid://batawpnbokxq0" path="res://Scripts/Enemy/flow_field2.gd" id="1_0e1y0"]
+
+[node name="FlowField" type="Node3D" unique_id=1826450963]
+script = ExtResource("1_0e1y0")
+world_end_position = Vector2(200, 200)

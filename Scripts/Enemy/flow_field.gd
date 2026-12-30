@@ -1,7 +1,7 @@
 extends Node3D
 
 @export_group("FLOWFIELD PARAMETERS")
-@export var search_range: int = 100;
+@export var search_range: int = 25;
 @export var chunk_size: int = 1;
 @export var cost_raycast_height: float = 2.0;
 @export var wall_collision_mask: int = 1;
@@ -27,12 +27,7 @@ var q: Array = [];
 var visited: Array = [];
 
 var initialized = false;
-const PriorityQueue = preload("res://Scripts/PriorityQueue.gd");
-
-#func _physics_process(delta: float) -> void:
-	#if !initialized:
-		#initialized = true;
-		#create_fields(GameManager.player.global_position);
+const PriorityQueue = preload("res://Scripts/Data Structure/PriorityQueue.gd");
 
 func initialize_chunks(target_pos: Vector3) -> void:
 	
@@ -90,7 +85,6 @@ func create_fields(target_pos: Vector3) -> void:
 	var target_cell = Vector2i(target_row, target_col);
 	dijkstra(integration_field, target_cell);
 	generate_flow_field();
-	FlowFieldManager.register_flow_field(flow_field, start_pos, chunk_size, target_pos);
 	
 	update_debug_visualization(target_pos);
 
@@ -293,7 +287,6 @@ func add_debug_line(
 	mesh.surface_add_vertex(to_local(from))
 	mesh.surface_add_vertex(to_local(to))
 
-
 func dijkstra(adjacency_matrix:Array, source:Vector2i) -> Array: 
 	var pq = PriorityQueue.new();
 	var inf:int = INT32_MAX;
@@ -330,19 +323,7 @@ func dijkstra(adjacency_matrix:Array, source:Vector2i) -> Array:
 					(cost_field[neighbour_cell.x][neighbour_cell.y] * movement_cost);
 					adjacency_matrix[neighbour_cell.x][neighbour_cell.y] = best_cost;
 					pq.push(neighbour_cell, best_cost);
-	
-	#var reachable_cells = 0
-	#var unreachable_cell = 0
-	#
-	#for x in range(adjacency_matrix.size()):
-		#for y in range(adjacency_matrix[x].size()):
-			#if adjacency_matrix[x][y] == INT32_MAX:
-				#unreachable_cell += 1;
-			#else: 
-				#reachable_cells += 1;
-	#print("Integration Field: ");
-	#for row in integration_field:
-		#print(row);
+
 	return adjacency_matrix;
 	pass
 
@@ -383,7 +364,6 @@ func generate_cost_field() -> void:
 			else:
 				cost_field[x][y] = 1
 
-				
 func generate_flow_field() -> void:
 	flow_field.clear();
 	for x in range(integration_field.size()):
@@ -421,7 +401,3 @@ func generate_flow_field() -> void:
 			).normalized();
 			
 			flow_field[x][y] = direction;
-			
-	#print("Flow Field: ")
-	#for row in flow_field:
-		#print(row);

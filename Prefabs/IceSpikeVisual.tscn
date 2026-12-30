@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://caarae7a2wi1y"]
+
+[ext_resource type="PackedScene" uid="uid://dyngrn85leab7" path="res://3D Models/Projectiles/Ice_Shard.tscn" id="1_v37jg"]
+
+[node name="IceSpikeVisual" type="Node3D" unique_id=568247232]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
+
+[node name="Sketchfab_Scene" parent="." unique_id=853510074 instance=ExtResource("1_v37jg")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)

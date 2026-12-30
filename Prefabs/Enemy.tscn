@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://dskdbrhxj5h70"]
 
-[ext_resource type="Script" uid="uid://c5nkoxvc627u2" path="res://Scripts/enemy.gd" id="1_8k53p"]
+[ext_resource type="Script" uid="uid://c5nkoxvc627u2" path="res://Scripts/Enemy/enemy.gd" id="1_8k53p"]
 [ext_resource type="Animation" uid="uid://bsrivcipf5wnc" path="res://Animations/Enemy/Attack.tres" id="2_oloyt"]
 [ext_resource type="Animation" uid="uid://bxrobb3ycdqm2" path="res://Animations/Enemy/Run.tres" id="2_t1v36"]
 [ext_resource type="Animation" uid="uid://cd1ld2yw57d2w" path="res://Animations/Enemy/Idle.tres" id="3_i6ts0"]
@@ -257,8 +257,11 @@ _data = {
 }
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_ioeof"]
-height = 1.4921875
+height = 1.2941895
 radius = 0.3022461
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_11oyi"]
+radius = 0.17701885
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_jqmmp"]
 
@@ -268,7 +271,7 @@ radius = 1.5
 [sub_resource type="BoxShape3D" id="BoxShape3D_oloyt"]
 size = Vector3(2.397583, 1, 2.4475098)
 
-[node name="Enemy" type="CharacterBody3D" unique_id=394682712]
+[node name="Enemy" type="CharacterBody3D" unique_id=394682712 groups=["Enemy"]]
 collision_mask = 7
 script = ExtResource("1_8k53p")
 detection_distance = 0.5
@@ -751,10 +754,16 @@ libraries/Player = SubResource("AnimationLibrary_i8ghs")
 autoplay = &"Enemy/Idle"
 
 [node name="Collider" type="CollisionShape3D" parent="." unique_id=919002942]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.012713432, 0.74609375, 0.14229223)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.012713432, 0.6470947, 0.14229223)
 shape = SubResource("CylinderShape3D_ioeof")
 
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1776457637]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05264303, 1.4812901, 0.12517518)
+shape = SubResource("SphereShape3D_11oyi")
+
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=61935642]
+radius = 0.7
+use_3d_avoidance = true
 debug_enabled = true
 debug_path_custom_color = Color(1, 0, 0.16470589, 1)
 
@@ -780,8 +789,22 @@ shape = SubResource("BoxShape3D_oloyt")
 disabled = true
 debug_color = Color(0.8039216, 0.2784314, 0.4745098, 1)
 
+[node name="BodyHurtbox" type="Area3D" parent="." unique_id=1021834650]
+
+[node name="Collider" type="CollisionShape3D" parent="BodyHurtbox" unique_id=466198598]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.012713432, 0.6470947, 0.14229223)
+shape = SubResource("CylinderShape3D_ioeof")
+
+[node name="HeadHurtbox" type="Area3D" parent="." unique_id=330350974]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HeadHurtbox" unique_id=1625685745]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05264303, 1.4812901, 0.12517518)
+shape = SubResource("SphereShape3D_11oyi")
+
 [connection signal="animation_finished" from="Visuals/AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
 [connection signal="body_entered" from="HitBox Area" to="." method="_on_hit_box_area_body_entered"]
 [connection signal="body_exited" from="HitBox Area" to="." method="_on_hit_box_area_body_exited"]
 [connection signal="body_entered" from="VisionBox" to="." method="_on_vision_box_enter"]
 [connection signal="body_exited" from="VisionBox" to="." method="_on_vision_box_exit"]
+[connection signal="area_entered" from="BodyHurtbox" to="." method="_on_body_hurtbox_area_entered"]
+[connection signal="area_entered" from="HeadHurtbox" to="." method="_on_head_hurtbox_area_entered"]

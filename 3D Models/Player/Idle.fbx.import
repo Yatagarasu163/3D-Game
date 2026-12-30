@@ -4153,6 +4153,18 @@ _subresources={
 "slice_99/start_frame": 0,
 "slices/amount": 0
 }
+},
+"nodes": {
+"PATH:Skeleton3D/Beta_Joints": {
+"generate/navmesh": 1,
+"generate/physics": true,
+"physics/body_type": 1
+},
+"PATH:Skeleton3D/Beta_Surface": {
+"generate/navmesh": 1,
+"generate/physics": true,
+"physics/body_type": 1
+}
 }
 }
 fbx/importer=0
